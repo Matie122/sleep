@@ -1010,5 +1010,13 @@ function switchTab(tab){ document.querySelectorAll('.screen').forEach(s=>s.class
 let toastT=null;
 function showToast(msg){ const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove('show'),2600); }
 </script>
+<script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('data:application/javascript,' + encodeURIComponent("self.addEventListener('fetch', e => {});"))
+  .catch(function(err) {
+    console.log('SW registration failed:', err);
+  });
+}
+</script>
 </body>
 </html>
